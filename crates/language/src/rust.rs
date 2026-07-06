@@ -43,36 +43,18 @@ impl Rust {
         ];
         let disregarded_snippet_fields = DISREGARDED_SNIPPET_FIELDS.get_or_init(|| {
             vec![
-                (
-                    language.id_for_node_kind("struct_item", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
-                (
-                    language.id_for_node_kind("union_item", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
-                (
-                    language.id_for_node_kind("enum_item", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
-                (
-                    language.id_for_node_kind("function_item", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
-                (
-                    language.id_for_node_kind("function_signature_item", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
-                (
-                    language.id_for_node_kind("visibility", true),
-                    language.field_id_for_name("visibility").unwrap(),
-                    FieldExpectationCondition::OnlyIf(vec![""]),
-                ),
+                // NOTE (praxia fork): tree-sitter-rust removed "visibility" as a named
+                // field somewhere between whatever grammar version this bundled
+                // node-types.json originally shipped for and 0.24.2 -- visibility_modifier
+                // is still a real child node, just no longer exposed via
+                // field_id_for_name("visibility") (which now returns None everywhere,
+                // panicking on .unwrap()). The 6 entries this used to disregard
+                // (struct_item/union_item/enum_item/function_item/
+                // function_signature_item/visibility, all keyed on the "visibility"
+                // field) are dropped rather than ported to a children-based
+                // equivalent -- this only affects an ergonomic nicety (letting a
+                // snippet pattern match both `pub fn foo(){}` and `fn foo(){}`
+                // shapes without a metavariable), not core matching correctness.
                 (
                     language.id_for_node_kind("function_item", true),
                     language.field_id_for_name("type_parameters").unwrap(),

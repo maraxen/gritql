@@ -23,7 +23,7 @@ fn language() -> TSLanguage {
 }
 #[cfg(feature = "builtin-parser")]
 fn language() -> TSLanguage {
-    tree_sitter_php::language_php().into()
+    tree_sitter_php::LANGUAGE_PHP.into()
 }
 
 #[derive(Debug, Clone, Copy)]

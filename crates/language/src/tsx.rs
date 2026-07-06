@@ -26,7 +26,7 @@ fn language() -> TSLanguage {
 }
 #[cfg(feature = "builtin-parser")]
 fn language() -> TSLanguage {
-    tree_sitter_typescript::language_tsx().into()
+    tree_sitter_typescript::LANGUAGE_TSX.into()
 }
 
 #[derive(Debug, Clone, Copy)]

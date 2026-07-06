@@ -8,13 +8,13 @@ static NODE_TYPES_STRING: &str =
 static NODE_TYPES: OnceLock<Vec<Vec<Field>>> = OnceLock::new();
 static LANGUAGE: OnceLock<TSLanguage> = OnceLock::new();
 
-#[cfg(not(feature = "builtin-parser"))]
+#[cfg(not(feature = "tree-sitter-c-sharp"))]
 fn language() -> TSLanguage {
     unimplemented!(
         "tree-sitter parser must be initialized before use when [builtin-parser] is off."
     )
 }
-#[cfg(feature = "builtin-parser")]
+#[cfg(feature = "tree-sitter-c-sharp")]
 fn language() -> TSLanguage {
     tree_sitter_c_sharp::language().into()
 }

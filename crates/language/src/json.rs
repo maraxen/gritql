@@ -15,7 +15,7 @@ fn language() -> TSLanguage {
 }
 #[cfg(feature = "builtin-parser")]
 fn language() -> TSLanguage {
-    tree_sitter_json::language().into()
+    tree_sitter_json::LANGUAGE.into()
 }
 
 #[derive(Debug, Clone, Copy)]

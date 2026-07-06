@@ -22,7 +22,7 @@ fn language() -> TSLanguage {
 }
 #[cfg(feature = "builtin-parser")]
 fn language() -> TSLanguage {
-    tree_sitter_css::language().into()
+    tree_sitter_css::LANGUAGE.into()
 }
 
 #[derive(Debug, Clone, Copy)]

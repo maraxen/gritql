@@ -15,27 +15,35 @@ rust.unused_crate_dependencies = "warn"
 [dependencies]
 tree-sitter = { path = "../../vendor/tree-sitter-facade", package = "tree-sitter-facade-sg" }
 tree-sitter-gritql = { path = "../../vendor/tree-sitter-gritql", optional = true }
-tree-sitter-css = { path = "../../resources/language-metavariables/tree-sitter-css", optional = true }
-tree-sitter-json = { path = "../../resources/language-metavariables/tree-sitter-json", optional = true }
+# Praxia fork: bumped to modern (post tree-sitter-language ABI-shim migration)
+# registry versions -- replaces the local vendored path deps, which predate
+# tree-sitter-facade's bump to tree-sitter 0.26 and no longer compile against
+# it. rust/typescript/python/yaml are pinned to the EXACT versions praxia's
+# own praxia-analyzer crate uses, so Cargo resolves both to one shared
+# package instead of two colliding native libraries. css/html/json/
+# javascript/php have no other consumer in praxia's workspace, so they're
+# just pinned to a current version.
+tree-sitter-css = { version = "0.25.0", optional = true }
+tree-sitter-json = { version = "0.24.8", optional = true }
 tree-sitter-solidity = { path = "../../resources/language-metavariables/tree-sitter-solidity", optional = true }
-tree-sitter-yaml = { path = "../../resources/language-metavariables/tree-sitter-yaml", optional = true }
+tree-sitter-yaml = { version = "=0.6.1", optional = true }
 tree-sitter-hcl = { path = "../../resources/language-metavariables/tree-sitter-hcl", optional = true }
-tree-sitter-typescript = { path = "../../resources/language-metavariables/tree-sitter-typescript", optional = true }
-tree-sitter-javascript = { path = "../../resources/language-metavariables/tree-sitter-javascript", optional = true }
-tree-sitter-html = { path = "../../resources/language-metavariables/tree-sitter-html", optional = true }
+tree-sitter-typescript = { version = "=0.23.2", optional = true }
+tree-sitter-javascript = { version = "0.25.0", optional = true }
+tree-sitter-html = { version = "0.23.2", optional = true }
 tree-sitter-java = { path = "../../resources/language-metavariables/tree-sitter-java", optional = true }
 tree-sitter-kotlin = { path = "../../resources/language-metavariables/tree-sitter-kotlin", optional = true }
 tree-sitter-c-sharp = { path = "../../resources/language-metavariables/tree-sitter-c-sharp", optional = true }
-tree-sitter-python = { path = "../../resources/language-metavariables/tree-sitter-python", optional = true }
+tree-sitter-python = { version = "=0.25.0", optional = true }
 tree-sitter-md = { path = "../../resources/language-metavariables/tree-sitter-markdown", optional = true }
 tree-sitter-go = { path = "../../resources/language-metavariables/tree-sitter-go", optional = true }
-tree-sitter-rust = { path = "../../resources/language-metavariables/tree-sitter-rust", optional = true }
+tree-sitter-rust = { version = "=0.24.2", optional = true }
 tree-sitter-elixir = { path = "../../resources/language-metavariables/tree-sitter-elixir", optional = true }
 tree-sitter-ruby = { path = "../../resources/language-metavariables/tree-sitter-ruby", optional = true }
 tree-sitter-sql = { path = "../../resources/language-metavariables/tree-sitter-sql", optional = true }
 tree-sitter-vue = { path = "../../resources/language-metavariables/tree-sitter-vue", optional = true }
 tree-sitter-toml = { path = "../../resources/language-metavariables/tree-sitter-toml", optional = true }
-tree-sitter-php = { path = "../../resources/language-metavariables/tree-sitter-php", optional = true }
+tree-sitter-php = { version = "0.24.2", optional = true }
 serde = { version = "1.0.164", features = ["derive"] }
 serde_json = { version = "1.0.91", features = ["preserve_order"] }
 marzano-util = { path = "../util" }
@@ -54,29 +62,22 @@ trim-margin = "0.1.0"
 
 [features]
 default = ["builtin-parser"]
+# Trimmed (praxia fork) from the upstream 22-language bundle down to the 10
+# languages praxia actually needs. This avoids needing to also modernize
+# solidity/hcl/java/kotlin/c-sharp/markdown/go/ruby/elixir/sql/vue/toml's
+# grammar crates -- those still use the pre-tree-sitter-0.26 vendored path
+# deps and would need the same LanguageFn migration if ever re-added.
 builtin-parser = [
     "grit-parser",
     "tree-sitter-gritql",
     "tree-sitter-css",
     "tree-sitter-json",
-    "tree-sitter-solidity",
     "tree-sitter-yaml",
-    "tree-sitter-hcl",
     "tree-sitter-typescript",
     "tree-sitter-javascript",
     "tree-sitter-html",
-    "tree-sitter-java",
-    "tree-sitter-kotlin",
-    "tree-sitter-c-sharp",
     "tree-sitter-python",
-    "tree-sitter-md",
-    "tree-sitter-go",
     "tree-sitter-rust",
-    "tree-sitter-ruby",
-    "tree-sitter-elixir",
-    "tree-sitter-sql",
-    "tree-sitter-vue",
-    "tree-sitter-toml",
     "tree-sitter-php",
 ]
 grit-parser = []
